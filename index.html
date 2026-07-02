@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cozy Nest | Home Playschool for Toddlers</title>
+<meta name="description" content="The Cozy Nest is a warm and nurturing home playschool for children aged 2–3 years, offering playful learning, creativity, and a safe environment where little minds grow with love.">
+<meta name="keywords" content="Home Playschool, Playgroup, Toddler Learning, Early Childhood Education, Preschool, Kids Learning, Play Based Learning, The Cozy Nest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#D8F3FF;
+    --peach:#FFE5D0;
+    --mint:#D8F8E1;
+    --lavender:#EEE6FF;
+    --sun:#FFD966;
+    --coral:#FF8E72;
+    --cream:#FFFDF8;
+    --ink:#333333;
+    --ink-soft:#5b5b5b;
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:12px;
+    --shadow-soft:0 10px 30px rgba(255,142,114,0.10), 0 2px 8px rgba(51,51,51,0.05);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Nunito', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    color:var(--ink);
+  }
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  section{position:relative;}
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-size:0.78rem;
+    color:var(--coral);
+    background:rgba(255,142,114,0.12);
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:14px;
+  }
+  .section-title{
+    font-size:clamp(1.7rem, 3.2vw, 2.5rem);
+    margin-bottom:14px;
+  }
+  .section-sub{
+    color:var(--ink-soft);
+    max-width:620px;
+    font-size:1.02rem;
+  }
+  .section-head{
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 52px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    padding:15px 30px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn-primary{
+    background:var(--coral);
+    color:#fff;
+    box-shadow:0 12px 24px rgba(255,142,114,0.35);
+  }
+  .btn-primary:hover{box-shadow:0 16px 30px rgba(255,142,114,0.45);}
+  .btn-outline{
+    background:#fff;
+    color:var(--coral);
+    border:2px solid var(--coral);
+  }
+  .btn-light{
+    background:#fff;
+    color:var(--ink);
+    box-shadow:0 12px 24px rgba(0,0,0,0.12);
+  }
+
+  /* reveal animations */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ============ NAV ============ */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:1000;
+    background:rgba(255,253,248,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(51,51,51,0.06);
+    transition:box-shadow .3s ease;
+  }
+  header.scrolled{box-shadow:0 6px 24px rgba(0,0,0,0.06);}
+  nav{
+    max-width:1180px;
+    margin:0 auto;
+    padding:14px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:1.3rem;
+  }
+  .logo-mark{
+    width:38px; height:38px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--sun), var(--coral));
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;
+  }
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:600;
+    font-size:0.95rem;
+  }
+  .nav-links a{
+    position:relative;
+    padding:4px 0;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{color:var(--coral);}
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-2px;
+    width:0; height:2px;
+    background:var(--coral);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:none;}
+  @media(min-width:1000px){ .nav-cta{display:inline-flex;} }
+  .burger{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:6px;
+  }
+  .burger span{
+    width:24px; height:3px;
+    background:var(--ink);
+    border-radius:2px;
+    transition:.3s;
+  }
+  @media(min-width:1000px){ .burger{display:none;} }
+  @media(max-width:999px){
+    .nav-links{
+      position:fixed;
+      top:68px; left:0; right:0;
+      background:#fff;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:0;
+      padding:0 24px;
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .35s ease, padding .35s ease;
+      box-shadow:0 12px 20px rgba(0,0,0,0.06);
+    }
+    .nav-links.open{
+      max-height:500px;
+      padding:16px 24px 24px;
+    }
+    .nav-links a{ padding:12px 0; width:100%; border-bottom:1px solid rgba(0,0,0,0.05); }
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    padding:150px 0 100px;
+    background:linear-gradient(180deg, var(--sky) 0%, var(--lavender) 45%, var(--cream) 100%);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .container{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:50px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  @media(max-width:900px){ .hero .container{ grid-template-columns:1fr; text-align:center; } }
+  .hero h1{
+    font-size:clamp(2.3rem, 5vw, 3.4rem);
+    line-height:1.15;
+    margin-bottom:20px;
+  }
+  .hero h1 .highlight{
+    color:var(--coral);
+    position:relative;
+    white-space:nowrap;
+  }
+  .hero p{
+    font-size:1.12rem;
+    color:var(--ink-soft);
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  @media(max-width:900px){ .hero p{margin-left:auto; margin-right:auto;} }
+  .hero-btns{display:flex; gap:16px; flex-wrap:wrap;}
+  @media(max-width:900px){ .hero-btns{justify-content:center;} }
+
+  .hero-art{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-blob{
+    width:100%;
+    max-width:440px;
+    aspect-ratio:1/1;
+    border-radius:44% 56% 60% 40% / 45% 40% 60% 55%;
+    background:linear-gradient(135deg, var(--peach), var(--mint) 60%, var(--sky));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:6.5rem;
+    box-shadow:var(--shadow-soft);
+    animation:blobmove 10s ease-in-out infinite;
+  }
+  @keyframes blobmove{
+    0%,100%{border-radius:44% 56% 60% 40% / 45% 40% 60% 55%;}
+    50%{border-radius:58% 42% 40% 60% / 55% 60% 40% 45%;}
+  }
+  .floaty{
+    position:absolute;
+    font-size:1.8rem;
+    animation:float 6s ease-in-out infinite;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,0.08));
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-22px) rotate(8deg);}
+  }
+  .f1{top:6%; left:2%; animation-delay:0s;}
+  .f2{top:12%; right:0%; animation-delay:1.2s;}
+  .f3{bottom:18%; left:-2%; animation-delay:2.1s;}
+  .f4{bottom:4%; right:8%; animation-delay:.6s;}
+  .f5{top:45%; left:48%; animation-delay:1.8s; font-size:1.2rem;}
+  .cloud{
+    position:absolute;
+    background:#fff;
+    border-radius:100px;
+    opacity:0.8;
+    animation:drift 30s linear infinite;
+  }
+  @keyframes drift{
+    0%{transform:translateX(-10%);}
+    100%{transform:translateX(120vw);}
+  }
+  .cloud1{width:90px; height:32px; top:8%; left:-100px; animation-duration:38s;}
+  .cloud2{width:60px; height:22px; top:20%; left:-100px; animation-duration:46s; animation-delay:8s;}
+
+  /* ============ ABOUT ============ */
+  .about{padding:100px 0;}
+  .about .container{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:60px;
+    align-items:center;
+  }
+  @media(max-width:900px){ .about .container{grid-template-columns:1fr;} }
+  .about-visual{
+    background:linear-gradient(160deg, var(--mint), var(--sky));
+    border-radius:var(--radius-lg);
+    aspect-ratio:4/3.4;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:5rem;
+    box-shadow:var(--shadow-soft);
+    position:relative;
+  }
+  .about-visual::after{
+    content:'';
+    position:absolute;
+    inset:14px;
+    border:2px dashed rgba(255,255,255,0.6);
+    border-radius:calc(var(--radius-lg) - 6px);
+  }
+  .about-text p{margin-bottom:16px; color:var(--ink-soft);}
+  .about-stats{
+    display:flex;
+    gap:30px;
+    margin-top:30px;
+    flex-wrap:wrap;
+  }
+  .stat{font-family:'Quicksand',sans-serif;}
+  .stat-num{
+    font-size:2.1rem;
+    font-weight:700;
+    color:var(--coral);
+  }
+  .stat-label{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+
+  /* ============ WHY CHOOSE ============ */
+  .why{padding:100px 0; background:linear-gradient(180deg, var(--cream), #fff 20%);}
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:22px;
+  }
+  @media(max-width:900px){ .why-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:560px){ .why-grid{grid-template-columns:1fr;} }
+  .why-card{
+    background:#fff;
+    border-radius:var(--radius-md);
+    padding:30px 24px;
+    box-shadow:var(--shadow-soft);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .why-card:hover{transform:translateY(-8px); box-shadow:0 20px 40px rgba(255,142,114,0.18);}
+  .why-icon{
+    width:56px; height:56px;
+    border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem;
+    margin-bottom:16px;
+  }
+  .why-card h3{font-size:1.08rem; margin-bottom:8px;}
+  .why-card p{font-size:0.92rem; color:var(--ink-soft);}
+  .bg-sky{background:var(--sky);}
+  .bg-peach{background:var(--peach);}
+  .bg-mint{background:var(--mint);}
+  .bg-lav{background:var(--lavender);}
+
+  /* ============ ACTIVITIES ============ */
+  .activities{padding:100px 0; background:#fff;}
+  .activity-grid{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    gap:16px;
+  }
+  @media(max-width:900px){ .activity-grid{grid-template-columns:repeat(3,1fr);} }
+  @media(max-width:560px){ .activity-grid{grid-template-columns:repeat(2,1fr);} }
+  .activity-card{
+    border-radius:var(--radius-sm);
+    padding:22px 14px;
+    text-align:center;
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    font-size:0.88rem;
+    transition:transform .25s ease;
+    cursor:default;
+  }
+  .activity-card:hover{transform:translateY(-6px) scale(1.03);}
+  .activity-card span{
+    display:block;
+    font-size:1.6rem;
+    margin-bottom:8px;
+  }
+
+  /* ============ ROUTINE TIMELINE (signature) ============ */
+  .routine{
+    padding:110px 0;
+    background:linear-gradient(180deg, var(--lavender), var(--sky) 55%, var(--cream));
+    position:relative;
+    overflow:hidden;
+  }
+  .routine .container{position:relative; z-index:2;}
+  .arc-wrap{
+    position:relative;
+    max-width:920px;
+    margin:70px auto 0;
+  }
+  .arc-svg{width:100%; height:auto; display:block;}
+  .routine-list{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:18px;
+    margin-top:50px;
+  }
+  @media(max-width:900px){ .routine-list{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:560px){ .routine-list{grid-template-columns:1fr;} }
+  .routine-item{
+    background:#fff;
+    border-radius:var(--radius-md);
+    padding:20px;
+    box-shadow:var(--shadow-soft);
+    border-top:4px solid var(--coral);
+  }
+  .routine-item:nth-child(2n){border-top-color:var(--sun);}
+  .routine-item:nth-child(3n){border-top-color:var(--mint);}
+  .routine-time{
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    color:var(--coral);
+    font-size:0.95rem;
+    margin-bottom:6px;
+  }
+  .routine-item h4{font-size:1rem;}
+
+  /* ============ LEARNING FOCUS ============ */
+  .focus{padding:100px 0; background:#fff;}
+  .focus-grid{
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    gap:18px;
+  }
+  @media(max-width:900px){ .focus-grid{grid-template-columns:repeat(3,1fr);} }
+  @media(max-width:560px){ .focus-grid{grid-template-columns:repeat(2,1fr);} }
+  .focus-item{
+    text-align:center;
+    padding:22px 10px;
+  }
+  .focus-item .why-icon{margin:0 auto 14px;}
+  .focus-item h4{font-size:0.92rem;}
+
+  /* ============ GALLERY ============ */
+  .gallery{padding:100px 0; background:var(--cream);}
+  .masonry{
+    columns:4 220px;
+    column-gap:16px;
+  }
+  @media(max-width:700px){ .masonry{columns:2 160px;} }
+  .masonry-item{
+    break-inside:avoid;
+    margin-bottom:16px;
+    border-radius:var(--radius-sm);
+    overflow:hidden;
+    box-shadow:var(--shadow-soft);
+    cursor:pointer;
+    position:relative;
+  }
+  .masonry-item .ph{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2.4rem;
+    transition:transform .4s ease;
+  }
+  .masonry-item:hover .ph{transform:scale(1.08);}
+  .masonry-item .cap{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    background:linear-gradient(0deg, rgba(0,0,0,0.55), transparent);
+    color:#fff;
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    font-size:0.85rem;
+    padding:14px 12px 10px;
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  .masonry-item:hover .cap{opacity:1;}
+
+  .lightbox{
+    position:fixed; inset:0;
+    background:rgba(20,20,20,0.85);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+    padding:20px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox-inner{
+    background:#fff;
+    border-radius:var(--radius-md);
+    padding:40px;
+    max-width:400px;
+    text-align:center;
+    font-size:4rem;
+  }
+  .lightbox-close{
+    position:absolute;
+    top:24px; right:30px;
+    color:#fff;
+    font-size:2rem;
+    cursor:pointer;
+    background:none;
+    border:none;
+  }
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials{padding:100px 0; background:#fff;}
+  .test-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:26px;
+  }
+  @media(max-width:900px){ .test-grid{grid-template-columns:1fr; max-width:480px; margin:0 auto;} }
+  .test-card{
+    background:linear-gradient(160deg, var(--lavender), #fff 60%);
+    border-radius:var(--radius-md);
+    padding:32px 26px;
+    box-shadow:var(--shadow-soft);
+    position:relative;
+  }
+  .test-quote{font-size:2.4rem; color:var(--coral); line-height:0.5; font-family:Georgia, serif;}
+  .test-card p{margin:14px 0 18px; color:var(--ink-soft); font-style:italic;}
+  .stars{color:var(--sun); letter-spacing:2px;}
+  .test-name{
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    margin-top:10px;
+    font-size:0.92rem;
+  }
+
+  /* ============ FAQ ============ */
+  .faq{padding:100px 0; background:var(--cream);}
+  .faq-list{max-width:760px; margin:0 auto;}
+  .faq-item{
+    background:#fff;
+    border-radius:var(--radius-sm);
+    margin-bottom:14px;
+    box-shadow:var(--shadow-soft);
+    overflow:hidden;
+  }
+  .faq-q{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 24px;
+    cursor:pointer;
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+  }
+  .faq-q .plus{
+    font-size:1.3rem;
+    color:var(--coral);
+    transition:transform .3s ease;
+    flex-shrink:0;
+    margin-left:16px;
+  }
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .35s ease;
+  }
+  .faq-a p{padding:0 24px 20px; color:var(--ink-soft); font-size:0.95rem;}
+
+  /* ============ ADMISSION CTA ============ */
+  .admission{
+    padding:90px 0;
+    background:linear-gradient(120deg, var(--coral), var(--sun));
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .admission h2{
+    color:#fff;
+    font-size:clamp(1.6rem, 3.4vw, 2.4rem);
+    max-width:700px;
+    margin:0 auto 30px;
+  }
+  .admission .hero-btns{justify-content:center;}
+  .admission .btn-outline{background:transparent; color:#fff; border-color:#fff;}
+  .admission .btn-light{color:var(--coral);}
+
+  /* ============ CONTACT ============ */
+  .contact{padding:100px 0; background:#fff;}
+  .contact .container{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:50px;
+  }
+  @media(max-width:900px){ .contact .container{grid-template-columns:1fr;} }
+  .contact-info{
+    background:linear-gradient(160deg, var(--sky), var(--mint));
+    border-radius:var(--radius-lg);
+    padding:36px;
+  }
+  .contact-info h3{margin-bottom:20px;}
+  .contact-row{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    margin-bottom:18px;
+    font-size:0.95rem;
+  }
+  .contact-row .ic{
+    width:38px; height:38px;
+    background:#fff;
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .map-placeholder{
+    margin-top:20px;
+    border-radius:var(--radius-md);
+    height:160px;
+    background:repeating-linear-gradient(45deg, #fff, #fff 10px, rgba(255,255,255,0.5) 10px, rgba(255,255,255,0.5) 20px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    color:var(--ink-soft);
+    text-align:center;
+    padding:10px;
+  }
+  .whatsapp-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:#25D366;
+    color:#fff;
+    padding:12px 22px;
+    border-radius:999px;
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    margin-top:10px;
+  }
+  .form-card{
+    background:var(--cream);
+    border-radius:var(--radius-lg);
+    padding:36px;
+    box-shadow:var(--shadow-soft);
+  }
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-bottom:16px;
+  }
+  @media(max-width:560px){ .form-row{grid-template-columns:1fr;} }
+  .field label{
+    display:block;
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    font-size:0.85rem;
+    margin-bottom:6px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1.5px solid rgba(51,51,51,0.12);
+    font-family:'Nunito', sans-serif;
+    font-size:0.95rem;
+    background:#fff;
+    transition:border-color .2s ease;
+  }
+  .field input:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--coral);
+  }
+  .field.full{grid-column:1/-1;}
+  .form-msg{
+    margin-top:14px;
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    font-size:0.9rem;
+    color:#2e8b57;
+    display:none;
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:#3a3530;
+    color:#f2ede4;
+    padding:60px 0 24px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1.1fr;
+    gap:40px;
+    margin-bottom:40px;
+  }
+  @media(max-width:800px){ .footer-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:500px){ .footer-grid{grid-template-columns:1fr;} }
+  footer h4{
+    color:#fff;
+    font-family:'Quicksand',sans-serif;
+    margin-bottom:16px;
+    font-size:1rem;
+  }
+  footer p{color:#cfc7ba; font-size:0.9rem;}
+  footer ul li{margin-bottom:10px;}
+  footer ul li a{color:#cfc7ba; font-size:0.9rem; transition:color .2s ease;}
+  footer ul li a:hover{color:var(--sun);}
+  .footer-social{display:flex; gap:12px; margin-top:14px;}
+  .footer-social a{
+    width:38px; height:38px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    display:flex; align-items:center; justify-content:center;
+    transition:background .2s ease;
+  }
+  .footer-social a:hover{background:var(--coral);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:24px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:0.85rem;
+    color:#a89f92;
+  }
+
+  /* ============ FLOATING BUTTONS ============ */
+  .fab{
+    position:fixed;
+    bottom:26px;
+    z-index:900;
+    width:54px; height:54px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 24px rgba(0,0,0,0.2);
+    cursor:pointer;
+    border:none;
+    font-size:1.4rem;
+    transition:transform .25s ease;
+  }
+  .fab:hover{transform:scale(1.08);}
+  .fab-whatsapp{
+    right:26px;
+    background:#25D366;
+    color:#fff;
+  }
+  .fab-top{
+    right:26px;
+    bottom:92px;
+    background:#fff;
+    color:var(--coral);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease, transform .25s ease;
+  }
+  .fab-top.show{opacity:1; pointer-events:auto;}
+
+  .counter{font-variant-numeric:tabular-nums;}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER / NAV ============ -->
+<header id="siteHeader">
+  <nav>
+    <a href="#home" class="logo">
+      <span class="logo-mark">🏡</span>
+      The Cozy Nest
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#program">Our Program</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#why">Why Choose Us</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary nav-cta">Enroll Now</a>
+    <button class="burger" id="burgerBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="container">
+    <div class="reveal in">
+      <span class="eyebrow">Home Playschool · Ages 2–3</span>
+      <h1>Where Little Hearts <span class="highlight">Learn, Play</span> &amp; Grow</h1>
+      <p>A warm home away from home for children aged 2–3 years. Learning through love, play, imagination, and joyful experiences.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Enroll Now</a>
+        <a href="#contact" class="btn btn-outline">Schedule a Visit</a>
+      </div>
+    </div>
+    <div class="hero-art reveal in">
+      <div class="hero-blob">🧸</div>
+      <span class="floaty f1">☁️</span>
+      <span class="floaty f2">⭐</span>
+      <span class="floaty f3">🎈</span>
+      <span class="floaty f4">🦋</span>
+      <span class="floaty f5">🫧</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-visual reveal">🌻</div>
+    <div class="about-text reveal">
+      <span class="eyebrow">About Us</span>
+      <h2 class="section-title">Welcome to The Cozy Nest</h2>
+      <p>At The Cozy Nest, every child is welcomed with warmth, love, and individual attention. We believe that early childhood should be filled with curiosity, laughter, exploration, and meaningful play.</p>
+      <p>Our home playschool provides a safe, nurturing, and stimulating environment where children aged 2–3 years develop confidence, communication skills, creativity, and independence at their own pace.</p>
+      <p><strong>We treat every child like family.</strong></p>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-num counter" data-target="8">0</div><div class="stat-label">Max Batch Size</div></div>
+        <div class="stat"><div class="stat-num counter" data-target="18">0</div><div class="stat-label">Weekly Activities</div></div>
+        <div class="stat"><div class="stat-num counter" data-target="5">0</div><div class="stat-label">Years of Care</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2 class="section-title">A Place Parents Trust</h2>
+      <p class="section-sub" style="margin:0 auto;">Everything about The Cozy Nest is designed around one goal — helping your little one feel safe, loved, and excited to learn.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-icon bg-sky">🏠</div><h3>Safe Home Environment</h3><p>A secure, clean, child-friendly home setup.</p></div>
+      <div class="why-card reveal"><div class="why-icon bg-peach">👶</div><h3>Small Batch Size</h3><p>Individual attention for every child.</p></div>
+      <div class="why-card reveal"><div class="why-icon bg-mint">🧩</div><h3>Learning Through Play</h3><p>Activities designed around exploration and fun.</p></div>
+      <div class="why-card reveal"><div class="why-icon bg-lav">💛</div><h3>Experienced &amp; Caring Teacher</h3><p>Patient guidance with lots of love.</p></div>
+      <div class="why-card reveal"><div class="why-icon bg-peach">🎨</div><h3>Creative Activities</h3><p>Art, music, dance, storytelling, and crafts.</p></div>
+      <div class="why-card reveal"><div class="why-icon bg-sky">🤝</div><h3>Social Development</h3><p>Helping children make friends and build confidence.</p></div>
+      <div class="why-card reveal"><div class="why-icon bg-mint">⏰</div><h3>Healthy Routine</h3><p>Structured daily schedule with balanced activities.</p></div>
+      <div class="why-card reveal"><div class="why-icon bg-lav">💬</div><h3>Parent Communication</h3><p>Regular updates about each child's progress.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DAILY ACTIVITIES ============ -->
+<section class="activities" id="activities">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Program</span>
+      <h2 class="section-title">Daily Activities</h2>
+      <p class="section-sub" style="margin:0 auto;">Every day is filled with joyful, hands-on activities that spark curiosity and gentle growth.</p>
+    </div>
+    <div class="activity-grid" id="activityGrid"></div>
+  </div>
+</section>
+
+<!-- ============ DAILY ROUTINE (signature timeline) ============ -->
+<section class="routine" id="program">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">A Day at The Cozy Nest</span>
+      <h2 class="section-title">Our Morning, Sun to Noon</h2>
+      <p class="section-sub" style="margin:0 auto;">Our routine follows the arc of the morning sun — a gentle rhythm of welcome, wonder, and rest.</p>
+    </div>
+    <div class="arc-wrap reveal">
+      <svg class="arc-svg" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40,190 Q450,-40 860,190" fill="none" stroke="#FF8E72" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <circle cx="450" cy="30" r="22" fill="#FFD966"/>
+      </svg>
+    </div>
+    <div class="routine-list">
+      <div class="routine-item reveal"><div class="routine-time">9:00 AM</div><h4>Welcome Time</h4></div>
+      <div class="routine-item reveal"><div class="routine-time">9:30 AM</div><h4>Circle Time</h4></div>
+      <div class="routine-item reveal"><div class="routine-time">10:00 AM</div><h4>Learning Activity</h4></div>
+      <div class="routine-item reveal"><div class="routine-time">10:30 AM</div><h4>Snack Break</h4></div>
+      <div class="routine-item reveal"><div class="routine-time">11:00 AM</div><h4>Creative Play</h4></div>
+      <div class="routine-item reveal"><div class="routine-time">11:30 AM</div><h4>Story Time</h4></div>
+      <div class="routine-item reveal"><div class="routine-time">12:00 PM</div><h4>Music &amp; Dance</h4></div>
+      <div class="routine-item reveal"><div class="routine-time">12:30 PM</div><h4>Goodbye Time</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEARNING FOCUS ============ -->
+<section class="focus">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Learning Focus</span>
+      <h2 class="section-title">Growing in Every Way</h2>
+    </div>
+    <div class="focus-grid" id="focusGrid"></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2 class="section-title">Moments of Joy</h2>
+      <p class="section-sub" style="margin:0 auto;">A glimpse into the everyday magic happening at The Cozy Nest.</p>
+    </div>
+    <div class="masonry" id="galleryGrid"></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <div class="lightbox-inner" id="lightboxInner"></div>
+</div>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Parent Testimonials</span>
+      <h2 class="section-title">What Parents Say</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-quote">"</div>
+        <p>Our daughter absolutely loves going to The Cozy Nest. The care and attention she receives are amazing.</p>
+        <div class="stars">★★★★★</div>
+        <div class="test-name">— A Happy Parent</div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-quote">"</div>
+        <p>The environment is warm, safe, and full of joyful learning.</p>
+        <div class="stars">★★★★★</div>
+        <div class="test-name">— A Happy Parent</div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-quote">"</div>
+        <p>We've seen incredible growth in our child's confidence.</p>
+        <div class="stars">★★★★★</div>
+        <div class="test-name">— A Happy Parent</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">Common Questions</h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============ ADMISSION CTA ============ -->
+<section class="admission">
+  <div class="container">
+    <h2 class="reveal">Ready to Begin Your Child's Beautiful Learning Journey?</h2>
+    <div class="hero-btns reveal">
+      <a href="#contact" class="btn btn-light">Book a Visit</a>
+      <a href="#contact" class="btn btn-outline">Enroll Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-info reveal">
+      <h3>Get in Touch</h3>
+      <div class="contact-row"><div class="ic">📍</div><div>123 Maple Lane,<br>Green Valley, City — 400001</div></div>
+      <div class="contact-row"><div class="ic">📞</div><div>+91 98765 43210</div></div>
+      <div class="contact-row"><div class="ic">✉️</div><div>hello@thecozynest.com</div></div>
+      <a href="#" class="whatsapp-btn">💬 Chat on WhatsApp</a>
+      <div class="map-placeholder">Google Map goes here<br>(embed your location)</div>
+    </div>
+    <div class="form-card reveal">
+      <h3 style="margin-bottom:22px;">Send an Inquiry</h3>
+      <form id="inquiryForm">
+        <div class="form-row">
+          <div class="field"><label>Parent Name</label><input type="text" required placeholder="Your name"></div>
+          <div class="field"><label>Child Name</label><input type="text" required placeholder="Child's name"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Age</label><input type="text" required placeholder="e.g. 2.5 years"></div>
+          <div class="field"><label>Phone Number</label><input type="tel" required placeholder="Your phone number"></div>
+        </div>
+        <div class="form-row">
+          <div class="field full"><label>Email</label><input type="email" required placeholder="you@email.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="field full"><label>Message</label><textarea rows="4" placeholder="Tell us a little about your child..."></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Submit Inquiry</button>
+        <div class="form-msg" id="formMsg">Thank you! We'll get back to you soon. 💛</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#fff; margin-bottom:14px;"><span class="logo-mark">🏡</span>The Cozy Nest</div>
+        <p>A warm home playschool where little ones learn, play, and grow together, one joyful day at a time.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#program">Our Program</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>+91 98765 43210</li>
+          <li>hello@thecozynest.com</li>
+          <li>Green Valley, City</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Timings</h4>
+        <ul>
+          <li>Mon – Fri: 9:00 AM – 12:30 PM</li>
+          <li>Sat: By appointment</li>
+          <li>Sun: Closed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 The Cozy Nest. All rights reserved.</span>
+      <span>Made with ❤️ for little learners.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING BUTTONS ============ -->
+<a href="#" class="fab fab-whatsapp" aria-label="WhatsApp">💬</a>
+<button class="fab fab-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+// ---------- Data ----------
+const activities = [
+  ["📖","Story Time"],["🎨","Art & Craft"],["🎵","Music & Dance"],["🧸","Free Play"],
+  ["🧱","Building Blocks"],["🎭","Pretend Play"],["🎶","Rhymes"],["🌳","Outdoor Play"],
+  ["✋","Sensory Activities"],["🧩","Puzzle Time"],["✏️","Drawing"],["🔴","Color Recognition"],
+  ["🔺","Shape Recognition"],["🍃","Nature Exploration"],["🎉","Festival Celebrations"],
+  ["🎂","Birthday Celebrations"],["🎮","Fun Games"],["⭕","Circle Time"]
+];
+const activityColors = ["bg-sky","bg-peach","bg-mint","bg-lav"];
+
+const focusAreas = [
+  ["🗣️","Communication Skills"],["🏃","Motor Skills"],["🤗","Social Skills"],["💗","Emotional Development"],
+  ["🎨","Creativity"],["📚","Language Development"],["🧠","Cognitive Growth"],["🔍","Problem Solving"],
+  ["🌟","Confidence Building"],["🦋","Independence"]
+];
+
+const galleryItems = [
+  ["🧒","Children Playing","bg-sky",1.0],
+  ["🖌️","Art Activities","bg-peach",1.3],
+  ["📚","Storytelling","bg-mint",1.1],
+  ["🧸","Learning Toys","bg-lav",0.9],
+  ["✂️","Crafts","bg-peach",1.2],
+  ["🎊","Celebrations","bg-sky",1.0],
+  ["🎤","Music Sessions","bg-mint",1.15],
+  ["🏠","Indoor Play","bg-lav",0.95],
+  ["🌿","Outdoor Activities","bg-sky",1.25]
+];
+
+const faqData = [
+  ["What is the age group?","The Cozy Nest welcomes children aged 2 to 3 years, a special stage full of curiosity and rapid growth."],
+  ["What are the timings?","Our sessions run Monday to Friday, from 9:00 AM to 12:30 PM. Saturday visits are available by appointment."],
+  ["How many children are in one batch?","We keep our batches small, with a maximum of 8 children, so every child gets individual love and attention."],
+  ["Do you provide meals?","We provide a light, healthy snack during snack break. Parents are welcome to send additional snacks based on dietary needs."],
+  ["How do I enroll?","Simply fill out the inquiry form below or reach out via WhatsApp or phone, and our team will guide you through the enrollment process."],
+  ["Can parents visit before admission?","Absolutely! We encourage parents to schedule a visit so you and your little one can experience The Cozy Nest before enrolling."],
+  ["What activities are included?","Our program includes story time, art & craft, music & dance, sensory play, outdoor time, and much more — all woven into a joyful daily routine."]
+];
+
+// ---------- Render Activities ----------
+const activityGrid = document.getElementById('activityGrid');
+activities.forEach((a, i) => {
+  const div = document.createElement('div');
+  div.className = `activity-card reveal ${activityColors[i % activityColors.length]}`;
+  div.innerHTML = `<span>${a[0]}</span>${a[1]}`;
+  activityGrid.appendChild(div);
+});
+
+// ---------- Render Focus ----------
+const focusGrid = document.getElementById('focusGrid');
+focusAreas.forEach((f, i) => {
+  const div = document.createElement('div');
+  div.className = 'focus-item reveal';
+  div.innerHTML = `<div class="why-icon ${activityColors[i % activityColors.length]}" style="margin:0 auto 14px;">${f[0]}</div><h4>${f[1]}</h4>`;
+  focusGrid.appendChild(div);
+});
+
+// ---------- Render Gallery ----------
+const galleryGrid = document.getElementById('galleryGrid');
+galleryItems.forEach(g => {
+  const div = document.createElement('div');
+  div.className = 'masonry-item reveal';
+  div.innerHTML = `<div class="ph ${g[2]}" style="height:${140*g[3]}px;">${g[0]}</div><div class="cap">${g[1]}</div>`;
+  div.addEventListener('click', () => openLightbox(g[0], g[1]));
+  galleryGrid.appendChild(div);
+});
+
+function openLightbox(emoji, label){
+  document.getElementById('lightboxInner').innerHTML = `${emoji}<div style="font-size:1rem;font-family:'Quicksand',sans-serif;font-weight:700;margin-top:14px;color:#333;">${label}</div>`;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.getElementById('lightboxClose').addEventListener('click', () => {
+  document.getElementById('lightbox').classList.remove('open');
+});
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if(e.target.id === 'lightbox') e.target.classList.remove('open');
+});
+
+// ---------- Render FAQ ----------
+const faqList = document.getElementById('faqList');
+faqData.forEach((f, i) => {
+  const item = document.createElement('div');
+  item.className = 'faq-item reveal';
+  item.innerHTML = `
+    <div class="faq-q"><span>${f[0]}</span><span class="plus">+</span></div>
+    <div class="faq-a"><p>${f[1]}</p></div>
+  `;
+  faqList.appendChild(item);
+});
+faqList.addEventListener('click', (e) => {
+  const q = e.target.closest('.faq-q');
+  if(!q) return;
+  const item = q.parentElement;
+  const ans = item.querySelector('.faq-a');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(o => {
+    o.classList.remove('open');
+    o.querySelector('.faq-a').style.maxHeight = null;
+  });
+  if(!wasOpen){
+    item.classList.add('open');
+    ans.style.maxHeight = ans.scrollHeight + 'px';
+  }
+});
+
+// ---------- Nav ----------
+const header = document.getElementById('siteHeader');
+const burger = document.getElementById('burgerBtn');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+  document.getElementById('toTop').classList.toggle('show', window.scrollY > 500);
+});
+
+document.getElementById('toTop').addEventListener('click', () => {
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// ---------- Reveal on scroll ----------
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+revealEls.forEach(el => io.observe(el));
+
+// ---------- Animated counters ----------
+const counters = document.querySelectorAll('.counter');
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10);
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target / 40));
+      const timer = setInterval(() => {
+        cur += step;
+        if(cur >= target){ cur = target; clearInterval(timer); }
+        el.textContent = cur;
+      }, 30);
+      counterIO.unobserve(el);
+    }
+  });
+}, {threshold:0.5});
+counters.forEach(c => counterIO.observe(c));
+
+// ---------- Form ----------
+document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.getElementById('formMsg').style.display = 'block';
+  e.target.reset();
+  setTimeout(() => { document.getElementById('formMsg').style.display = 'none'; }, 5000);
+});
+</script>
+</body>
+</html>
